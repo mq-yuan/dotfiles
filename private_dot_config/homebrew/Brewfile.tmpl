@@ -54,10 +54,6 @@ cask "input-source-pro"
 
 # AI coding tools
 brew "pi-coding-agent"
-cask "claude-code@latest"
-cask "codex"
-cask "cmux"                    # Ghostty-based terminal for AI coding agents
-cask "codexbar"                # menu bar usage monitor for Codex and Claude
 
 # Utilities
 cask "keka"                    # archive extraction / compression
@@ -74,7 +70,10 @@ cask "font-symbols-only-nerd-font"
 
 {{ if has "dev" $tags -}}
 # ---- Dev-only (tagged "dev" on macOS) ----
-# Heavy media / LaTeX / Lua toolchain a pure-entertainment Mac doesn't need.
+# Heavy AI agents & media / LaTeX / Lua toolchain a pure-entertainment Mac doesn't need.
+cask "claude-code@latest"
+cask "codex"
+cask "codexbar"                # menu bar usage monitor for Codex and Claude
 brew "gh"          # GitHub CLI; only dev hosts talk to GitHub from the terminal
 brew "cmake"       # C/C++ build system; dev hosts build from source
 brew "imagemagick-full"
