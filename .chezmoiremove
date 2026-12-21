@@ -4,3 +4,6 @@
 .config/fish/modules/omp
 .config/omp
 .omp
+
+# Retired aria2 RPC config.
+.config/aria2
