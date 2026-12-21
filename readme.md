@@ -32,18 +32,18 @@
     *   **模块化配置**: 通过 `conf.d` 目录结构实现清晰、有组织的配置管理。
     *   **插件管理**: 使用 `fisher` 管理插件生态。
     *   **智能补全与缩写**: 为常用命令和 Git 工作流设置了丰富的缩写，大幅提升效率。
-*   **[Fastfetch](https://github.com/fastfetch-cli/fastfetch)**: 高度定制化且美观的系统信息展示工具，按 host tag 分发（规则见 `.chezmoiignore`）。
+*   **[Fastfetch](https://github.com/fastfetch-cli/fastfetch)**: 高度定制化且美观的系统信息展示工具。
 
 ### 🚀 Neovim: 一个现代化的 IDE
 
-Neovim 配置基于优秀的 [AstroNvim](https://astronvim.com/) 框架，并将其扩展为一个功能完备的集成开发环境。
+Neovim 配置基于 [AstroNvim](https://astronvim.com/) v7，并将其扩展为一个功能完备的集成开发环境。
 
 *   **丰富的语言支持**: 通过 LSP 为多种语言提供开箱即用的支持，包括 `basedpyright` (Python), `clangd` (C/C++), `rust-analyzer` (Rust) 和 `tinymist` (Typst) 等。LSP/formatter/debugger 由 `mason-tool-installer` 自动安装，列表见 `private_dot_config/nvim/lua/plugins/mason.lua`。
 *   **深度集成工具**:
     *   **[LazyGit](https://github.com/jesseduffield/lazygit)**: 只需一次按键即可访问的 `git` 终端 UI。
     *   **[Yazi](https://github.com/sxyazi/yazi)**: 一款速度极快、支持图片预览的终端文件管理器。
     *   **[Aerial](https://github.com/stevearc/aerial.nvim)**: 一个用于快速导航代码结构的代码大纲窗口。
-*   **精美的用户界面**: 使用了定制版的 `catppuccin` 主题和 `nvim-web-devicons` 图标，界面精美。
+*   **用户界面**: 使用 AstroNvim 默认的 `astrotheme`（`astrodark`）配色和 `mini.icons` 图标。
 
 ### 🌐 动态网络与代理配置
 
@@ -72,7 +72,8 @@ Neovim 配置基于优秀的 [AstroNvim](https://astronvim.com/) 框架，并将
 1.  **[chezmoi](https://www.chezmoi.io/install/)**: 点阵文件管理器。
 2.  **[KeepassXC](https://keepassxc.org/)**: 用于管理秘密。
 3.  **[Fish Shell](https://fishshell.com/)**: 主要的交互式 Shell。
-4.  **[Nerd Font](https://www.nerdfonts.com/)**: Neovim 和其他终端工具中图标正常显示所必需。
+4.  **[Neovim](https://neovim.io/) (>= 0.12)**: AstroNvim v7 的最低版本要求。
+5.  **[Nerd Font](https://www.nerdfonts.com/)**: Neovim 和其他终端工具中图标正常显示所必需。
 
 ### 安装步骤
 
@@ -86,6 +87,6 @@ Neovim 配置基于优秀的 [AstroNvim](https://astronvim.com/) 框架，并将
     启动 `fish`，插件将自动安装。您也可以手动运行 `fisher install` 来安装。
 
 3.  **安装 Neovim 插件**:
-    启动 `nvim`。 [Lazy.nvim](https://github.com/folke/lazy.nvim) 将自动同步插件。也可以随时运行 `:Lazy sync` 来更新所有插件。注意：`lazy-lock.json` **未**纳入 chezmoi 管理，每台主机自行维护本机的版本快照；需要回滚到已知好的状态时使用 `:Lazy restore`。
+    启动 `nvim`，[Lazy.nvim](https://github.com/folke/lazy.nvim) 将自动同步插件；日常更新运行 `:Lazy sync`（跨 AstroNvim 主版本升级时需连续运行两次，以同步新版本锁定的插件快照）。`lazy-lock.json` **未**纳入 chezmoi 管理，每台主机自行维护本机的版本快照；需要回滚时使用 `:Lazy restore`。
 
 现在，请尽情享受您全新的、高效的开发环境！
