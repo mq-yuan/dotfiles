@@ -6,7 +6,9 @@ set --global --export EDITOR "nvim"
 set --global --export UPDATE_LOG_FILE "$HOME/.log/update.log" # set update_log_file
 set --global --export XDG_CONFIG_HOME "$HOME/.config"
 set --global --export fisher_path "$XDG_CONFIG_HOME/fisher"
+{{- if lookPath "codex" }}
 set --global --export CODEX_HOME "$XDG_CONFIG_HOME/codex"
+{{- end }}
 set --global --export PI_CODING_AGENT_DIR "$XDG_CONFIG_HOME/pi/agent"
 
 # Load sercet env
