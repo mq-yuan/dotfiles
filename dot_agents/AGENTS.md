@@ -104,6 +104,11 @@ Managed by chezmoi. Tool-specific files import or symlink this file.
 - Redirect CLI output to a file instead of piping it into `head`; the client does not exit when the pipe closes early.
 
 
+## Rex Terminal
+
+- In Rex (`$REX_BLOCK` set), name the current tab after the task (2–4 lowercase hyphenated English words) once a request identifies concrete work: run `rex window inspect --json`, then `rex window rename <label>` if the label is `Window <hex>` or the task changed (each standalone, unsandboxed if needed).
+
+
 ## Quality Gates
 
 After any Python change, run in order:
