@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ghost Downloader (ghd)"
+  short_description: "Control Ghost Downloader tasks from the terminal via ghd"
+  default_prompt: "Use $ghd to inspect or manage downloads in Ghost Downloader."

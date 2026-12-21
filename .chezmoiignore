@@ -29,6 +29,10 @@ Library/
 .agents/skills/herdr/
 .claude/skills/herdr
 {{ end }}
+{{ if not (lookPath "ghd") }}
+.agents/skills/ghd/
+.claude/skills/ghd
+{{ end }}
 
 # Only Arch (pacman/paru manifests & scripts)
 {{ if not (lookPath "pacman") }}
