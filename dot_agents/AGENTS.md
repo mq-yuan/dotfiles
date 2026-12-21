@@ -1,6 +1,6 @@
 # Global Agent Instructions
 
-Canonical instruction file shared by all coding agents (Claude Code, Codex, omp, Antigravity CLI `agy`).
+Canonical instruction file shared by all coding agents (Claude Code, Codex, pi, Antigravity CLI `agy`).
 Managed by chezmoi. Tool-specific files import or symlink this file.
 
 ## Communication
@@ -144,12 +144,12 @@ After any Python change, run in order:
 ## Agent Skills and Instructions Management
 
 - `~/.agents/` is the canonical location for cross-tool agent assets: this file and the shared skills under `~/.agents/skills/`.
-- Codex and omp read `~/.agents/skills/` natively, so they need no skill symlinks. Claude Code does not: `~/.claude/skills/*` link to the canonical skills. `~/.config/codex/AGENTS.md` links to this file, `~/.claude/CLAUDE.md` imports it, and `~/.codex` is a symlink to `~/.config/codex`.
+- Codex and pi read `~/.agents/skills/` natively, so they need no skill symlinks. Claude Code does not: `~/.claude/skills/*` link to the canonical skills. `~/.config/codex/AGENTS.md` and `~/.config/pi/agent/AGENTS.md` link to this file, `~/.claude/CLAUDE.md` imports it, and `~/.codex` is a symlink to `~/.config/codex`.
 - Antigravity CLI (`agy`) reads neither natively; its global root is `~/.gemini/config/`. `~/.gemini/config/skills.json` lists `~/.agents/skills/` as an absolute path (agy rejects `~` there), `~/.gemini/AGENTS.md` links to this file, and global MCP servers go in `~/.gemini/config/mcp_config.json`.
 - Do not edit tool-side symlinks; edit the canonical files.
 - To add a new general-purpose skill:
   1. Create `~/.agents/skills/<name>/` with a `SKILL.md`.
-  2. Symlink it into `~/.claude/skills/` (Codex, omp and agy pick it up from `~/.agents/skills/` directly).
+  2. Symlink it into `~/.claude/skills/` (Codex, pi and agy pick it up from `~/.agents/skills/` directly).
   3. `chezmoi add` the new directory and the Claude symlink.
 - Project-specific skills (anything referencing a particular project, its notes, or unpublished content) stay in that project's `.claude/skills/` and must never be added to the public dotfiles repo.
 

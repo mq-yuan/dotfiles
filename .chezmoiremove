@@ -1,4 +1,6 @@
 # Targets removed from every host on `chezmoi apply` after their source was dropped.
 
-# Retired with the omp modify script (1609af6); compared against the full config.
+# Retired omp coding agent (replaced by pi).
 .config/fish/modules/omp
+.config/omp
+.omp
